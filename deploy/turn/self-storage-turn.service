@@ -1,0 +1,15 @@
+[Unit]
+Description=Private WebRTC relay for Self Storage
+After=docker.service network-online.target
+Requires=docker.service
+StartLimitIntervalSec=300
+StartLimitBurst=4
+[Service]
+Type=simple
+ExecStart=/opt/self-storage/deploy/turn/start.sh
+ExecStop=/usr/bin/docker stop -t 3 self-storage-turn
+Restart=on-failure
+RestartSec=4
+TimeoutStopSec=15
+[Install]
+WantedBy=multi-user.target

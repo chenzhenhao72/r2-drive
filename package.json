@@ -1,0 +1,26 @@
+{
+  "name": "self-storage",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c cyan,blue 'npm run dev -w server' 'npm run dev -w web'",
+    "build": "npm run build -w server && npm run build -w web",
+    "test": "node --test tests/*.test.mjs && node scripts/require-test-db.mjs && npm run test -w server && npm run test -w web",
+    "test:e2e": "playwright test",
+    "start": "node server/dist/index.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^24.10.0",
+    "concurrently": "^9.2.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=24 <25"
+  }
+}

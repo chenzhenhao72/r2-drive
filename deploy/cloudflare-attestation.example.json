@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-01-01T00:00:00Z",
+  "operator": "CHANGE_ME_OPERATOR",
+  "accountId": "CHANGE_ME_ACCOUNT_ID",
+  "bucket": "self-storage",
+  "cors": {"rules":[{"allowed":{"origins":["https://drive.example.com"], "methods":["GET","HEAD","PUT"], "headers":["Content-Type"]}, "exposeHeaders":["ETag"]}]},
+  "r2DevEnabled": false,
+  "customDomains": [],
+  "evidenceMode": "ax",
+  "evidenceSha256": {"cors.ax.txt":"CHANGE_ME_SHA256", "public-access.ax.txt":"CHANGE_ME_SHA256"}
+}

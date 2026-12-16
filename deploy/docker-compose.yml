@@ -1,0 +1,63 @@
+version: '2.4'
+services:
+  db:
+    image: ${SELF_STORAGE_POSTGRES_IMAGE:?PostgreSQL image reference required}
+    restart: unless-stopped
+    mem_limit: 256m
+    env_file:
+      - ${SELF_STORAGE_CONFIG_DIR:-/etc/self-storage}/postgres.env
+    environment:
+      POSTGRES_USER: bootstrap_admin
+      POSTGRES_DB: postgres
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "max_connections=30"]
+    volumes:
+      - pg_data:/var/lib/postgresql
+      - ./deploy/postgres-init.sh:/docker-entrypoint-initdb.d/10-app.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bootstrap_admin -d postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+    labels:
+      io.r2drive.self-storage: managed
+    networks: [isolated]
+  app:
+    image: ${SELF_STORAGE_IMAGE:-self-storage-app:release}
+    restart: unless-stopped
+    mem_limit: 384m
+    env_file:
+      - ${SELF_STORAGE_CONFIG_DIR:-/etc/self-storage}/app.env
+    environment:
+      HOST: 0.0.0.0
+      PORT: '3000'
+      PUBLIC_ORIGIN: https://drive.example.com
+      COOKIE_SECURE: 'true'
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - 127.0.0.1:18110:3000
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD", "node", "/app/deploy/healthcheck.cjs"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 15s
+    labels:
+      io.r2drive.self-storage: managed
+    networks: [isolated]
+volumes:
+  pg_data:
+    name: self-storage-pg18-data
+    labels:
+      io.r2drive.self-storage: managed
+networks:
+  isolated:
+    name: self-storage-net
+    labels:
+      io.r2drive.self-storage: managed
