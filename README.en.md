@@ -1,6 +1,6 @@
 # R2 Drive
 
-[中文](README.md) · [MIT license](LICENSE) · [Security](SECURITY.md)
+[中文](README.md) · [MIT license](LICENSE) · [Security](SECURITY.md) · [♡ Sponsor](docs/SPONSOR.md)
 
 A self-hosted photo and video drive for families and small teams. Browsers upload directly to a private Cloudflare R2 bucket. Fastify handles authentication, metadata, permissions and short-lived signatures. The Vue 3 interface is in Chinese.
 
@@ -34,3 +34,7 @@ Open http://127.0.0.1:4179 after the ready message. Sign in as `demo` with `Demo
 4. For production replace the example host, DNS zone and IP in the deployment templates. Configure HTTPS, protected environment files and backups. See the [deployment and rollback guide in Chinese](docs/DEPLOYMENT.md).
 
 For tests, set TEST_DATABASE_URL to a separate local database named self_storage_test. Run `npm test` and, after building, `npm run test:e2e` with Chrome or Playwright Chromium installed. The [Chinese README](README.md) lists the two additional chat modes.
+
+## [Sponsor](docs/SPONSOR.md)
+
+If R2 Drive helps you, you can buy the maintainer a coffee via WeChat Pay or Alipay. Sponsorship is entirely optional and unlocks no extra features.

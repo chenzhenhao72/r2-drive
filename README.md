@@ -1,6 +1,6 @@
 # R2 Drive
 
-[English](README.en.md) · [部署与回滚](docs/DEPLOYMENT.md) · [角色与权限](docs/PERMISSIONS.md) · [MIT](LICENSE)
+[English](README.en.md) · [部署与回滚](docs/DEPLOYMENT.md) · [角色与权限](docs/PERMISSIONS.md) · [MIT](LICENSE) · [♡ 赞助项目](docs/SPONSOR.md)
 
 面向个人、家庭和小团队的自托管图片与视频网盘。浏览器直接向私有 Cloudflare R2 存储桶上传原件和缩略图，应用服务器负责登录、权限、文件目录和短期签名，不中转网盘上传流量。
 
@@ -55,3 +55,7 @@ python3 -B -m unittest deploy.tests.test_templates deploy.tests.test_preflight
 ```
 
 提交问题时请移除账号、域名、签名链接和凭据。参见[安全说明](SECURITY.md)。
+
+## [赞助项目](docs/SPONSOR.md)
+
+如果 R2 Drive 对你有帮助，欢迎通过微信或支付宝请作者喝杯咖啡。赞助完全自愿，不影响任何功能。
